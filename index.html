@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER PERSONALITY SCAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: #070B14;
+      color: #EAFBFF;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -1;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.02),
+        rgba(255,255,255,0.02) 1px,
+        transparent 2px,
+        transparent 4px
+      );
+      pointer-events: none;
+      animation: scanMove 10s linear infinite;
+    }
+
+    @keyframes scanMove {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(10px);
+      }
+    }
+
+    .screen {
+      width: 100%;
+      height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      position: relative;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .logo {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      color: #00F0FF;
+      letter-spacing: 3px;
+    }
+
+    .status {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      text-align: right;
+      font-size: 12px;
+      color: #8ea0b8;
+      line-height: 1.8;
+    }
+
+    .main-title {
+      font-size: 64px;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px #00F0FF;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #00F0FF;
+      }
+      to {
+        text-shadow: 0 0 30px #B026FF;
+      }
+    }
+
+    .subtitle {
+      color: #94a8c4;
+      margin-bottom: 40px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .cyber-btn {
+      padding: 16px 42px;
+      background: transparent;
+      border: 2px solid #00F0FF;
+      color: #00F0FF;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-family: 'Orbitron', sans-serif;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,240,255,0.3);
+    }
+
+    .cyber-btn:hover {
+      background: #00F0FF;
+      color: #070B14;
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(0,240,255,0.7);
+    }
+
+    .question-box {
+      width: 90%;
+      max-width: 800px;
+      padding: 40px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px rgba(0,240,255,0.1);
+    }
+
+    .question-count {
+      color: #00F0FF;
+      margin-bottom: 20px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .question-title {
+      font-size: 32px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .option {
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .option:hover {
+      transform: translateX(8px);
+      border-color: #00F0FF;
+      background: rgba(0,240,255,0.08);
+      box-shadow: 0 0 20px rgba(0,240,255,0.2);
+    }
+
+    .progress-bar {
+      width: 100%;
+      max-width: 800px;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00F0FF, #B026FF);
+      transition: 0.4s;
+    }
+
+    .analyze-title {
+      font-size: 48px;
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 30px;
+      animation: flicker 1s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .loading-number {
+      font-size: 72px;
+      color: #00F0FF;
+      margin: 30px 0;
+      font-family: 'Orbitron', sans-serif;
+      text-shadow: 0 0 30px #00F0FF;
+    }
+
+    .loading-text {
+      color: #8ea0b8;
+      line-height: 2;
+      text-align: center;
+    }
+
+    .result-card {
+      width: 95%;
+      max-width: 1000px;
+      padding: 50px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 60px rgba(0,240,255,0.1);
+    }
+
+    .result-type {
+      font-size: 56px;
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 20px;
+      color: #00F0FF;
+      text-shadow: 0 0 20px #00F0FF;
+    }
+
+    .result-desc {
+      font-size: 18px;
+      line-height: 2;
+      color: #d7e7ff;
+      margin-bottom: 40px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-item {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-label {
+      color: #7d90aa;
+      margin-bottom: 12px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      color: #00F0FF;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .city {
+      margin-top: 10px;
+      color: #B026FF;
+    }
+
+    .restart-btn {
+      margin-top: 30px;
+    }
+
+    .glitch {
+      position: relative;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .glitch::before {
+      text-shadow: -2px 0 #ff00ff;
+      animation: glitch1 2s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      text-shadow: 2px 0 #00ffff;
+      animation: glitch2 3s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch1 {
+      0% { clip-path: inset(10% 0 85% 0); }
+      50% { clip-path: inset(50% 0 20% 0); }
+      100% { clip-path: inset(80% 0 5% 0); }
+    }
+
+    @keyframes glitch2 {
+      0% { clip-path: inset(80% 0 5% 0); }
+      50% { clip-path: inset(20% 0 60% 0); }
+      100% { clip-path: inset(40% 0 35% 0); }
+    }
+
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 38px;
+      }
+
+      .question-title {
+        font-size: 24px;
+      }
+
+      .result-type {
+        font-size: 38px;
+      }
+
+      .result-card {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<!-- 首页 -->
+<section id="home" class="screen active">
+  <div class="logo">CYBER PERSONALITY SCAN</div>
+
+  <div class="status">
+    SYSTEM ONLINE<br>
+    Neural Network Connected
+  </div>
+
+  <h1 class="main-title glitch" data-text="CYBER人格检测">
+    CYBER人格检测
+  </h1>
+
+  <p class="subtitle">
+    正在连接神经系统...<br>
+    AI 已准备完成。
+  </p>
+
+  <button class="cyber-btn" onclick="startTest()">
+    开始扫描
+  </button>
+</section>
+
+<!-- 问题页 -->
+<section id="questionScreen" class="screen">
+
+  <div class="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="question-box">
+    <div class="question-count" id="questionCount"></div>
+
+    <div class="question-title" id="questionTitle"></div>
+
+    <div class="options" id="options"></div>
+  </div>
+</section>
+
+<!-- 分析页 -->
+<section id="analyzeScreen" class="screen">
+  <h2 class="analyze-title glitch" data-text="ANALYZING...">
+    ANALYZING...
+  </h2>
+
+  <div class="loading-number" id="loadingNumber">0%</div>
+
+  <div class="loading-text">
+    正在扫描精神矩阵...<br>
+    读取情绪碎片...<br>
+    AI 正在建立人格模型...
+  </div>
+</section>
+
+<!-- 结果页 -->
+<section id="resultScreen" class="screen">
+  <div class="result-card">
+
+    <div class="result-type" id="resultType"></div>
+
+    <div class="result-desc" id="resultDesc"></div>
+
+    <div class="stats">
+
+      <div class="stat-item">
+        <div class="stat-label">情绪稳定度</div>
+        <div class="stat-value" id="emotion"></div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-label">神经同步率</div>
+        <div class="stat-value" id="sync"></div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-label">危险等级</div>
+        <div class="stat-value" id="danger"></div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-label">精神活跃值</div>
+        <div class="stat-value" id="activeValue"></div>
+      </div>
+
+    </div>
+
+    <div class="city" id="city"></div>
+
+    <button class="cyber-btn restart-btn" onclick="restartTest()">
+      重新检测
+    </button>
+  </div>
+</section>
+
+<script>
+
+particlesJS('particles-js', {
+  particles: {
+    number: {
+      value: 80
+    },
+    color: {
+      value: '#00F0FF'
+    },
+    shape: {
+      type: 'circle'
+    },
+    opacity: {
+      value: 0.5
+    },
+    size: {
+      value: 2
+    },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: '#00F0FF',
+      opacity: 0.2,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 1.5
+    }
+  }
+});
+
+const questions = [
+  {
+    question: '凌晨三点，你通常在？',
+    options: ['刷无意义的视频', '思考未来', '听歌发呆', '和别人聊天']
+  },
+  {
+    question: '你更害怕？',
+    options: ['被讨厌', '被忽视', '没有意义', '失去自由']
+  },
+  {
+    question: '世界毁灭前一分钟，你会？',
+    options: ['联系重要的人', '安静看天空', '大笑', '继续做自己的事']
+  },
+  {
+    question: '你最像哪种场景？',
+    options: ['夜晚霓虹', '暴雨街道', '旧时代磁带', '深海数据流']
+  },
+  {
+    question: '你更相信？',
+    options: ['理性', '感觉', '命运', '自己']
+  },
+  {
+    question: '你会隐藏真实情绪吗？',
+    options: ['一直会', '偶尔', '几乎不会', '看情况']
+  },
+  {
+    question: '你最喜欢的时间？',
+    options: ['深夜', '黄昏', '凌晨', '雨天']
+  },
+  {
+    question: '如果人生是一座城市，你会住在哪？',
+    options: ['东京夜街', '废弃空间站', '雨夜香港', '无人海边']
+  }
+];
+
+const personalities = [
+  {
+    name: '霓虹孤岛型人格',
+    desc: '你拥有极强的情绪感知能力。你习惯在夜晚独自消化情绪，比起现实关系，你更在意精神共鸣。你的内心像一座被霓虹照亮的孤岛。',
+    city: '适配城市：东京 / 夜之城 / 香港'
+  },
+  {
+    name: '数据幽灵型人格',
+    desc: '你擅长观察别人，却不擅长暴露自己。你总是隐藏真实想法，用理性覆盖情绪。你像漂浮在数据洪流中的幽灵。',
+    city: '适配城市：新加坡 / 东京 / 首尔'
+  },
+  {
+    name: '崩坏浪漫型人格',
+    desc: '你是理想主义者。你比任何人都渴望被理解，但又害怕真正靠近别人。你会因为一句话记很久。',
+    city: '适配城市：巴黎 / 东京 / 雨夜香港'
+  },
+  {
+    name: '机械理性型人格',
+    desc: '你习惯分析一切。你的逻辑远大于情绪，你拥有极强的自控能力，但偶尔也会感觉自己像一台机器。',
+    city: '适配城市：柏林 / 新东京 / 未来都市'
+  },
+  {
+    name: '深海沉默型人格',
+    desc: '你安静、压抑、情绪深沉。你很少主动表达自己，但你的内心世界比任何人都复杂。',
+    city: '适配城市：冰岛 / 深海站 / 海边城市'
+  },
+  {
+    name: '失控燃烧型人格',
+    desc: '你拥有极强行动力和情绪爆发力。你像一团燃烧的火焰，危险、炽热、不可预测。',
+    city: '适配城市：纽约 / 夜之城 / 霓虹街区'
+  }
+];
+
+let currentQuestion = 0;
+let answers = [];
+
+function startTest() {
+  showScreen('questionScreen');
+  loadQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+}
+
+function loadQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById('questionCount').innerText = `QUESTION ${currentQuestion + 1} / ${questions.length}`;
+
+  document.getElementById('questionTitle').innerText = q.question;
+
+  document.getElementById('progress').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+  const optionsContainer = document.getElementById('options');
+  optionsContainer.innerHTML = '';
+
+  q.options.forEach((option, index) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.innerText = option;
+
+    div.onclick = () => {
+      answers.push(index);
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        startAnalyze();
+      }
+    };
+
+    optionsContainer.appendChild(div);
+  });
+}
+
+function startAnalyze() {
+  showScreen('analyzeScreen');
+
+  let percent = 0;
+
+  const interval = setInterval(() => {
+    percent++;
+    document.getElementById('loadingNumber').innerText = percent + '%';
+
+    if (percent >= 100) {
+      clearInterval(interval);
+      setTimeout(showResult, 500);
+    }
+  }, 35);
+}
+
+function showResult() {
+
+  showScreen('resultScreen');
+
+  const score = answers.reduce((a, b) => a + b, 0);
+
+  const result = personalities[score % personalities.length];
+
+  document.getElementById('resultType').innerText = result.name;
+  document.getElementById('resultDesc').innerText = result.desc;
+  document.getElementById('city').innerText = result.city;
+
+  document.getElementById('emotion').innerText = randomNumber(40,95) + '%';
+  document.getElementById('sync').innerText = randomNumber(30,99) + '%';
+  document.getElementById('danger').innerText = randomNumber(20,95) + '%';
+  document.getElementById('activeValue').innerText = randomNumber(50,100) + '%';
+}
+
+function randomNumber(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function restartTest() {
+  currentQuestion = 0;
+  answers = [];
+
+  showScreen('home');
+}
+
+</script>
+
+</body>
+</html>
